@@ -17,8 +17,8 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon",
       },
       {
-        src: "/social-share.png",
-        sizes: "315x192",
+        src: "/social-homescreen.png",
+        sizes: "129x141",
         type: "image/png",
         purpose: "any",
       },
