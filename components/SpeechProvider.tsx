@@ -51,6 +51,14 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = rate;
       utterance.pitch = 1;
+      utterance.lang = "en-US";
+
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice =
+        voices.find((v) => v.lang === "en-US") ??
+        voices.find((v) => v.lang?.startsWith("en"));
+      if (englishVoice) utterance.voice = englishVoice;
+
       utterance.onstart = () => {
         setSpeaking(true);
         setSpeakingId(id);
