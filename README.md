@@ -1,36 +1,164 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+<img src="./social-share.png" alt="Beautiful Words — Simple, Curated Literature" width="480" />
 
-First, run the development server:
+# 📖 Beautiful Words
+
+### A lexicon of lovely language, explained the way a friend would explain it — not a dictionary.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-a9762f.svg?style=for-the-badge)](./LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+
+</div>
+
+---
+
+## ✨ What is this?
+
+**Beautiful Words** is a small, cozy digital lexicon — 134 rare, rich, and often-forgotten English words, each rewritten in **plain, human language** instead of stiff dictionary-speak. Every entry pairs the traditional definition with a warm, easy-to-grasp explanation, a real example sentence, a pronunciation guide, and a category tag — so a word like *garrulous* stops being intimidating and just becomes "won't stop chatting about trivial stuff."
+
+It's built to feel like flipping through a well-loved book: parchment gradients, calligraphy flourishes, serif type, and a quiet, uncluttered layout — while still being a fully modern, responsive, installable web app under the hood.
+
+## 📚 Table of Contents
+
+- [Features](#-features)
+- [Tech Stack](#%EF%B8%8F-tech-stack)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [How the Smart Search Works](#-how-the-smart-search-works)
+- [Speech Mode](#-speech-mode)
+- [Design System](#-design-system)
+- [Progressive Web App & Social Sharing](#-progressive-web-app--social-sharing)
+- [Available Scripts](#-available-scripts)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+## ✨ Features
+
+- 📖 **134 words**, each with a dictionary definition *and* a rewritten, friendly, plain-English explanation
+- 🔍 **Smart, in-depth search** — fuzzy-matches word names, meanings, and example sentences, and understands multi-word descriptive queries like *"a beggar"* or *"sudden burst of anger"*
+- 🔊 **Speech Mode** — a floating bottom-right control that reads any word's meaning aloud using the Web Speech API, with adjustable reading speed
+- 🌗 **Dark mode** toggle with system-preference detection, persisted across visits
+- ❤️ **Favorites** — save words to revisit later, kept in your browser's local storage
+- 📅 **Word of the Day** — a new featured word every day, deterministically picked by date
+- 🎲 **"Surprise me"** — jump to a random word from the current filtered set
+- 🏷️ **Category filters** — 14 tags spanning speech, character, vice & virtue, knowledge, religion, conflict, and more
+- 📊 **Progress tracking** — a subtle bar showing how many words you've explored so far
+- 📋 **Copy to clipboard** and keyboard shortcuts (press `/` to jump to search)
+- 🖌️ **Nostalgic, hand-drawn feel** — gradient parchment palette, calligraphy corner flourishes, and serif/script typography
+- 📱 **Fully responsive**, installable as a home-screen app on iOS and Android
+- ♿ **Accessible** — semantic roles, keyboard navigation, focus handling, and `prefers-reduced-motion` support
+
+## 🛠️ Tech Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org/) (App Router) |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com/) |
+| Icons | [lucide-react](https://lucide.dev/) |
+| Search | [Fuse.js](https://www.fusejs.io/) (fuzzy + weighted multi-field search) |
+| Theming | [next-themes](https://github.com/pacocoursey/next-themes) |
+| Speech | Web Speech API (`SpeechSynthesis`) |
+| Fonts | Playfair Display · Cormorant Garamond · Tangerine (via `next/font/google`) |
+
+## 🚀 Getting Started
+
+**Prerequisites:** Node.js 18.18+ and npm.
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/raimonvibe/beautiful-words.git
+cd beautiful-words
+
+# 2. Install dependencies
+npm install
+
+# 3. Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. That's it — no environment variables or external services are required to run the app locally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+beautiful-words/
+├── app/
+│   ├── layout.tsx          # Root layout, fonts, metadata, theme provider
+│   ├── page.tsx             # Home page composition
+│   ├── globals.css          # Theme tokens, gradients, decorative styles
+│   ├── manifest.ts          # Web App Manifest (Add to Home Screen)
+│   ├── favicon.ico          # Browser tab icon
+│   ├── apple-icon.png       # iOS home-screen icon
+│   └── opengraph-image.png  # twitter-image.png  →  social share previews
+├── components/               # UI building blocks (SearchBar, WordCard, SpeechFAB, …)
+├── hooks/                     # useLocalStorageSet — favorites & explored-word tracking
+├── lib/
+│   ├── words.ts              # The full word dataset + categories
+│   └── search.ts             # Fuse.js index + smart multi-pass search
+├── content/                   # Original source word list (reference only)
+└── public/                    # Static assets
+```
 
-## Learn More
+## 🔍 How the Smart Search Works
 
-To learn more about Next.js, take a look at the following resources:
+A plain fuzzy search over a single query string is easy to fool — search engines that treat `"talks too much"` as one literal phrase often miss the word you actually mean. `lib/search.ts` runs a **two-pass search**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. The full query is matched as one phrase (rewards near-exact matches).
+2. Each significant word in the query (stopwords like *the*, *a*, *of* removed) is matched independently against the word name, definition, friendly explanation, example sentence, and tags.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Results are then ranked by how many terms matched and how strong those matches were — so a descriptive query like `"a beggar"` correctly surfaces *Mendicant* first, even though the word itself never appears in the query.
 
-## Deploy on Vercel
+## 🔊 Speech Mode
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Click the floating button in the bottom-right corner to turn on **Speech Mode**. While it's active:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Tapping any word card reads its meaning aloud instead of opening the detail view — great for hands-free browsing.
+- A small control panel lets you adjust the reading speed (Slow / Normal / Fast) and stop playback at any time.
+- Every word's detail view also has its own dedicated "Read aloud" button, speech mode on or off.
+
+## 🎨 Design System
+
+The look is built around a **nostalgic, hand-bound-book** feeling:
+
+- Linear gradients moving from gold → wine → plum (light mode) and deep navy → plum → amber (dark mode)
+- Hand-drawn SVG calligraphy flourishes in each corner, plus a thin gilded frame line — automatically hidden on small screens to stay uncluttered
+- A layered type system: **Playfair Display** for headings, **Cormorant Garamond** for body text, and **Tangerine** for script accents
+- A subtle paper-grain texture and soft card shadows for depth without noise
+
+## 📱 Progressive Web App & Social Sharing
+
+- `app/favicon.ico` — multi-resolution browser tab icon
+- `app/apple-icon.png` + `app/manifest.ts` — lets the site be added to an iOS or Android home screen with a proper name, icon, and theme color
+- `app/opengraph-image.png` / `app/twitter-image.png` — the image shown automatically when a link to the site is shared on social media, Slack, Discord, or messaging apps
+
+## 📜 Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## 🤝 Contributing
+
+This is a personal lexicon project, but suggestions, corrections, and new words are always welcome:
+
+1. Fork the repository
+2. Create a branch (`git checkout -b add-new-words`)
+3. Add your changes to `lib/words.ts`
+4. Open a pull request
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for the full text.
+
+<div align="center">
+
+Made with ❤️ and a love of language, by **raimonvibe**
+
+</div>
