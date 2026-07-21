@@ -33,8 +33,8 @@ export function Header({
           Beautiful Words
         </h1>
         <p className="max-w-xl text-lg text-foreground-muted sm:text-xl">
-          {totalCount} rare, rich words &mdash; explained the way a friend would explain
-          them, not a dictionary.
+          {totalCount}{" "}
+          rare, rich words &mdash; explained the way a friend would explain them, not a dictionary.
         </p>
 
         <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
