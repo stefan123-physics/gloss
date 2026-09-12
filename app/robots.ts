@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * The lexicon is written work, and the site hands all 134 entries to every
@@ -60,5 +61,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
     ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

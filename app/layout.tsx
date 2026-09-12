@@ -3,6 +3,7 @@ import { Playfair_Display, Cormorant_Garamond, Tangerine } from "next/font/googl
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { DecorativeFrame } from "@/components/DecorativeFrame";
+import { SITE_URL } from "@/lib/site";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -22,10 +23,8 @@ const tangerine = Tangerine({
   weight: ["400", "700"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3010";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: "Beautiful Words — A Lexicon of Lovely Language",
   description:
     "An illustrated lexicon of rare and beautiful words, explained simply — with plain-English meanings, examples, a smart search, and a read-aloud speech mode.",
