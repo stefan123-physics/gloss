@@ -1,0 +1,21 @@
+/**
+ * The canonical origin of the published site.
+ *
+ * This used to live in app/layout.tsx and fall back to localhost, which is the
+ * wrong default for a value that ends up in metadata: NEXT_PUBLIC_SITE_URL was
+ * not set in the deployment, so the live site served
+ *
+ *   og:image      http://localhost:3010/opengraph-image.png
+ *   twitter:image http://localhost:3010/twitter-image.png
+ *
+ * and every share of the link — X, LinkedIn, WhatsApp, Slack, Discord — came up
+ * with no preview image at all, because the URL is unreachable from anywhere
+ * but the machine that built it. Measured on the deployed site, 2026-09-12.
+ *
+ * So the fallback is production. An environment variable still wins where one
+ * is set, which is what a preview deployment or a custom domain needs; what has
+ * changed is that forgetting to set it now costs a slightly wrong URL in local
+ * development rather than a broken preview card in public.
+ */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://beautiful-words.vercel.app";

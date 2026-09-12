@@ -9,6 +9,12 @@ export function Footer() {
         <Feather className="h-4 w-4 text-accent-gold" strokeWidth={1.5} />
         Beautiful Words &middot; a small lexicon, kept with care
       </p>
+      {/* The words themselves are written work, not data. Saying so on the page
+          is the only place a reader — or a scraper's owner — will ever see it;
+          CONTENT-LICENSE is not served to browsers. */}
+      <p className="mt-3 text-xs">
+        &copy; {new Date().getFullYear()} raimonvibe &middot; all rights reserved
+      </p>
     </footer>
   );
 }
