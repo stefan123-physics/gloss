@@ -156,9 +156,29 @@ This is a personal lexicon project, but suggestions, corrections, and new words 
 3. Add your changes to `lib/words.ts`
 4. Open a pull request
 
-## 📄 License
+## 📄 Licence
 
-Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for the full text.
+This repository carries **two licences**, and which applies depends on whether you are
+looking at code or at writing.
+
+| | Licence | Covers |
+| --- | --- | --- |
+| **Code** | MIT — [`LICENSE`](./LICENSE) | The TypeScript and React source: components, hooks, routing, styling, the search implementation in `lib/search.ts`, and the build configuration |
+| **Content** | All rights reserved — [`CONTENT-LICENSE`](./CONTENT-LICENSE) | The lexicon itself: the definitions, plain-word explanations, example sentences and pronunciations in `lib/words.ts`, the source document in `content/`, and the original artwork |
+
+In short: **the code is yours to reuse, the writing is not.** Note that `lib/` holds both —
+`words.ts` is content, `search.ts` is code.
+
+Reading the site carries the ordinary right to read and study its content, and nothing here
+removes your rights of quotation under applicable copyright law — see §4 of
+[`CONTENT-LICENSE`](./CONTENT-LICENSE). Contributions of new entries are welcome under
+[Contributing](#-contributing) and are accepted under the content licence.
+
+Third-party material keeps its own licence and is covered by neither of the above: the
+framework default assets (`next.svg`, `vercel.svg`, `file.svg`, `globe.svg`, `window.svg`)
+belong to their own authors, as do the packages in `package.json`.
+
+Licensing enquiries, including translation and educational use: **info@raimonvibe.com**
 
 <div align="center">
 

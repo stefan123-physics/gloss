@@ -1,0 +1,120 @@
+Beautiful Words — Content Licence
+=================================
+
+Copyright (c) 2026 raimonvibe. All rights reserved.
+
+This licence covers the WRITTEN AND EDITORIAL CONTENT of this repository.
+The source code is licensed separately and permissively; see LICENSE (MIT).
+Where the two overlap, this licence governs the content and LICENSE governs
+the code.
+
+
+1. WHAT THIS COVERS
+-------------------
+
+The lexicon itself, wherever it is stored in this repository — including
+inside .ts, .odt and .json files, and inside any file or bundle generated
+from them.
+
+Specifically, and without limiting the above:
+
+  - the definitions, plain-word explanations ("friendly"), example
+    sentences, pronunciations, parts of speech and category assignments for
+    every entry in lib/words.ts
+  - the source document in content/
+  - the category and tag vocabulary that organises the lexicon
+  - the original artwork: public/homescreen-icon.png, social-share.png,
+    social-homescreen.png and favicon.ico
+  - the editorial prose of the site — headings, introductions and any other
+    written copy in app/ and components/, as distinct from the code that
+    renders it
+
+Note that lib/ holds both kinds: lib/words.ts is content under this licence,
+and lib/search.ts is code under LICENSE.
+
+
+2. WHAT THIS DOES NOT COVER
+---------------------------
+
+  - THE SOURCE CODE, which is under LICENSE (MIT): the application logic,
+    components, hooks, routing, styling, search implementation, and build
+    configuration.
+
+  - THIRD-PARTY MATERIAL, which keeps its own licence and is not the
+    copyright holder's to grant or withhold. In particular the framework
+    default assets public/next.svg, public/vercel.svg, public/file.svg,
+    public/globe.svg and public/window.svg belong to their own authors, as
+    do the packages listed in package.json.
+
+  - THE ENGLISH HEADWORDS THEMSELVES. "Edulcorate" and "Garrulous" are words
+    of the English language and no claim is made over them. What is claimed
+    is the writing about them.
+
+
+3. RIGHTS RESERVED
+------------------
+
+All rights are reserved. Except as stated in section 4, no permission is
+granted to copy, reproduce, translate, adapt, publish, distribute,
+sublicense, sell, or create derivative works from the content covered by
+section 1, in whole or in part, in any medium, by any means, whether or not
+for commercial purpose.
+
+In particular, no permission is granted to incorporate this content into
+another application, dataset, model training corpus, website, or published
+work.
+
+The absence of a technical restriction is not a grant of permission. That
+this content is served to browsers, and is therefore present in the
+JavaScript delivered by the published site, does not place it in the public
+domain or make it available for reuse.
+
+
+4. WHAT YOU MAY DO
+------------------
+
+  a. READ THE SITE. Visiting and using beautiful-words.vercel.app carries the
+     ordinary right to read and study its content for personal,
+     non-commercial purposes.
+
+  b. QUOTE IT. Brief quotation for review, criticism, scholarship, teaching
+     or news reporting is permitted with attribution, and in any case nothing
+     in this licence purports to remove rights granted to you by applicable
+     copyright law, including quotation and fair-dealing exceptions.
+
+  c. READ AND LEARN FROM THE CODE, under the terms of LICENSE (MIT).
+
+  d. CONTRIBUTE. New entries and corrections offered to this project are
+     welcome — see Contributing in README.md. By offering a contribution you
+     agree that it may be included under this licence, and you confirm it is
+     your own work and not copied from a dictionary or other source.
+
+
+5. ENQUIRIES
+------------
+
+Permission beyond the scope of this licence may be available. Translation
+rights, licensing for educational or commercial use, and any other request:
+
+    info@raimonvibe.com
+
+
+6. NO WARRANTY
+--------------
+
+The content is provided "as is", without warranty of any kind, express or
+implied. The copyright holder is not liable for any claim, damages or other
+liability arising from the content or its use.
+
+
+---
+
+Note on scope and history: this licence was added on 2026-09-12. Material
+obtained from this repository before that date may have been received under
+the repository's previous single MIT licence, and this licence does not
+purport to withdraw rights already granted for those copies. It governs the
+content from that date forward.
+
+The companion application at github.com/raimonvibe/gloss carries the same
+split, and its sixty translated overlays are derived from the content covered
+here.
