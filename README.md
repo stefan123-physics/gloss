@@ -122,6 +122,10 @@ Click the floating button in the bottom-right corner to turn on **Speech Mode**.
 - Tapping any word card reads its meaning aloud instead of opening the detail view — great for hands-free browsing.
 - A small control panel lets you adjust the reading speed (Slow / Normal / Fast) and stop playback at any time.
 - Every word's detail view also has its own dedicated "Read aloud" button, speech mode on or off.
+- The detail view reads the whole entry: the word, its pronunciation, part of speech, plain words, definition and example sentence.
+- The control panel lets you pick an English voice; speed and voice are remembered. Apple's novelty voices (Bubbles, Junior, Zarvox, …) are left out.
+
+The speech rules (`lib/speech.ts`) are ported from **Gloss**, the Flutter edition of this lexicon. For example, the pronunciation guide is handed to the voice in lower case, with a few syllables respelled, so `HEB-ih-tood` is said rather than spelled "aitch ee bee".
 
 ## 🎨 Design System
 

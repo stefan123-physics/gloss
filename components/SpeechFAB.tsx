@@ -2,6 +2,7 @@
 
 import { Ear, Square, Volume1, Volume2, VolumeX } from "lucide-react";
 import { useSpeechMode } from "@/components/SpeechProvider";
+import { voiceLabel } from "@/lib/speech";
 
 const RATES: { label: string; value: number }[] = [
   { label: "Slow", value: 0.7 },
@@ -10,8 +11,18 @@ const RATES: { label: string; value: number }[] = [
 ];
 
 export function SpeechFAB() {
-  const { supported, speechModeOn, toggleSpeechMode, speaking, stop, rate, setRate } =
-    useSpeechMode();
+  const {
+    supported,
+    speechModeOn,
+    toggleSpeechMode,
+    speaking,
+    stop,
+    rate,
+    setRate,
+    voices,
+    voiceURI,
+    setVoiceURI,
+  } = useSpeechMode();
 
   if (!supported) return null;
 
@@ -26,6 +37,22 @@ export function SpeechFAB() {
           <p className="max-w-[16rem] text-foreground-muted">
             Tap any word card to hear its meaning read aloud.
           </p>
+          {voices.length > 1 && (
+            <label className="flex max-w-[16rem] flex-col gap-1 pt-1 text-xs text-foreground-muted">
+              Voice
+              <select
+                value={voiceURI ?? ""}
+                onChange={(e) => setVoiceURI(e.target.value || null)}
+                className="rounded-lg border border-card-border bg-transparent px-2 py-1 text-sm text-foreground"
+              >
+                {voices.map((v) => (
+                  <option key={v.voiceURI} value={v.voiceURI}>
+                    {voiceLabel(v)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="flex items-center gap-1.5 pt-1">
             {RATES.map((r) => (
               <button

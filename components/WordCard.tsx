@@ -3,6 +3,7 @@
 import { Heart, Volume2 } from "lucide-react";
 import type { WordEntry } from "@/lib/words";
 import { useSpeechMode } from "@/components/SpeechProvider";
+import { spokenGlance } from "@/lib/speech";
 
 interface WordCardProps {
   entry: WordEntry;
@@ -17,7 +18,7 @@ export function WordCard({ entry, isFavorite, onToggleFavorite, onOpen }: WordCa
 
   function handleActivate() {
     if (speechModeOn) {
-      speak(entry.id, `${entry.word}. ${entry.friendly}`);
+      speak(entry.id, spokenGlance(entry));
     } else {
       onOpen(entry);
     }
