@@ -5,6 +5,7 @@ import { Check, Copy, Heart, Volume2, VolumeX, X } from "lucide-react";
 import type { WordEntry } from "@/lib/words";
 import { CATEGORIES } from "@/lib/words";
 import { useSpeechMode } from "@/components/SpeechProvider";
+import { spokenEntry } from "@/lib/speech";
 import { useState } from "react";
 
 interface WordDetailProps {
@@ -40,7 +41,7 @@ export function WordDetail({ entry, onClose, isFavorite, onToggleFavorite }: Wor
   if (!entry) return null;
 
   const isSpeakingThis = speaking && speakingId === entry.id;
-  const fullSpeech = `${entry.word}. ${entry.friendly} For example: ${entry.example}`;
+  const fullSpeech = spokenEntry(entry);
 
   function handleCopy() {
     if (!entry) return;
