@@ -1,4 +1,5 @@
 import type { WordEntry } from "@/lib/words";
+import { isNoveltyVoice } from "@/lib/noveltyVoices";
 
 /*
  * What the voice is handed, and which voice hands it over.
@@ -84,43 +85,6 @@ export function spokenEntry(entry: WordEntry): string[] {
     `The definition: ${entry.definition}`,
     `In a sentence: ${entry.example}`,
   ].filter(Boolean);
-}
-
-/**
- * Apple's novelty and effect voices. Safari on iPhone, iPad and Mac lists them
- * alongside the reading voices, and none of them is fit to read a lexicon.
- * Matched on the voice's name with any "(English (US))" suffix removed.
- */
-const NOVELTY_VOICES = new Set([
-  "albert",
-  "bad news",
-  "bahh",
-  "bells",
-  "boing",
-  "bubbles",
-  "cellos",
-  "deranged",
-  "good news",
-  "hysterical",
-  "jester",
-  "junior",
-  "organ",
-  "pipe organ",
-  "princess",
-  "ralph",
-  "superstar",
-  "trinoids",
-  "whisper",
-  "wobble",
-  "zarvox",
-]);
-
-function baseName(voice: SpeechSynthesisVoice): string {
-  return voice.name.replace(/\s*\(.*\)\s*$/, "").trim().toLowerCase();
-}
-
-export function isNoveltyVoice(voice: SpeechSynthesisVoice): boolean {
-  return NOVELTY_VOICES.has(baseName(voice));
 }
 
 function isEnglish(voice: SpeechSynthesisVoice): boolean {
