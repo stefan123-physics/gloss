@@ -13,6 +13,10 @@ updates:
       time: "09:00"
       timezone: Europe/Amsterdam
     open-pull-requests-limit: 5
+    ignore:
+      # TypeScript 7 breaks the build; upgrade it by hand when the code is ready.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       root-dependencies:
         patterns:
