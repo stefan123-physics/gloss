@@ -1,6 +1,7 @@
 "use client";
 
 import { BookHeart, Heart, Shuffle } from "lucide-react";
+import { GooglePlayBadge } from "@/components/GooglePlayBadge";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface HeaderProps {
@@ -66,6 +67,8 @@ export function Header({
 
           <ThemeToggle />
         </div>
+
+        <GooglePlayBadge />
       </div>
     </header>
   );

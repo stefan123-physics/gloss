@@ -6,13 +6,18 @@
 
 ### A lexicon of lovely language, explained the way a friend would explain it — not a dictionary.
 
-### 🔗 [**Live Demo → beautiful-words.vercel.app**](https://beautiful-words.vercel.app/)
+### 🔗 [**Live Demo → gloss-navy.vercel.app**](https://gloss-navy.vercel.app/)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-visit_site-a9762f.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://beautiful-words.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-visit_site-a9762f.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://gloss-navy.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a9762f.svg?style=for-the-badge)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+
+<a href="https://play.google.com/store/apps/details?id=com.raimonvibe.beautiful_words">
+  <img alt="Get it on Google Play" height="80"
+       src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png">
+</a>
 
 </div>
 

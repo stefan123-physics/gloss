@@ -18,4 +18,8 @@
  * development rather than a broken preview card in public.
  */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://beautiful-words.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://gloss-navy.vercel.app";
+
+/** Gloss, the companion Android app, on Google Play. */
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.raimonvibe.beautiful_words";
