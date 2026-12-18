@@ -187,10 +187,10 @@ Third-party material keeps its own licence and is covered by neither of the abov
 framework default assets (`next.svg`, `vercel.svg`, `file.svg`, `globe.svg`, `window.svg`)
 belong to their own authors, as do the packages in `package.json`.
 
-Licensing enquiries, including translation and educational use: **info@raimonvibe.com**
+Licensing enquiries, including translation and educational use: [Stefan Baudoin on LinkedIn](https://www.linkedin.com/in/stefan-raimon-baudoin/)
 
 <div align="center">
 
-Made with ❤️ and a love of language, by **raimonvibe**
+Made with ❤️ and a love of language, by [**Stefan Baudoin**](https://github.com/stefan123-physics)
 
 </div>
