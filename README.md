@@ -78,8 +78,8 @@ It's built to feel like flipping through a well-loved book: parchment gradients,
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/raimonvibe/beautiful-words.git
-cd beautiful-words
+git clone https://github.com/stefan123-physics/gloss.git
+cd gloss
 
 # 2. Install dependencies
 npm install
@@ -93,7 +93,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. That's it �
 ## 📁 Project Structure
 
 ```
-beautiful-words/
+gloss/
 ├── app/
 │   ├── layout.tsx          # Root layout, fonts, metadata, theme provider
 │   ├── page.tsx             # Home page composition
