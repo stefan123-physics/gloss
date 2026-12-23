@@ -3,6 +3,7 @@
 import { Ear, Square, Volume1, Volume2, VolumeX } from "lucide-react";
 import { useSpeechMode } from "@/components/SpeechProvider";
 import { voiceLabel } from "@/lib/speech";
+import { SHOW_CHATBOT } from "@/lib/site";
 
 const RATES: { label: string; value: number }[] = [
   { label: "Slow", value: 0.7 },
@@ -27,7 +28,10 @@ export function SpeechFAB() {
   if (!supported) return null;
 
   return (
-    <div className="fixed bottom-24 right-5 z-50 flex flex-col items-end gap-3 sm:right-8">
+    <div className={`fixed right-5 z-50 flex flex-col items-end gap-3 sm:right-8 ${
+        // Sit above the chatbot's bubble when it is shown.
+        SHOW_CHATBOT ? "bottom-24" : "bottom-5 sm:bottom-8"
+      }`}>
       {speechModeOn && (
         <div className="card-surface animate-fade-in-up flex flex-col gap-2 rounded-2xl p-4 text-sm">
           <p className="flex items-center gap-2 font-medium text-accent-gold">

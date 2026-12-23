@@ -4,7 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { DecorativeFrame } from "@/components/DecorativeFrame";
 import { PrayerChat } from "@/components/PrayerChat";
-import { SITE_URL } from "@/lib/site";
+import { SHOW_CHATBOT, SITE_URL } from "@/lib/site";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -72,7 +72,7 @@ export default function RootLayout({
           <DecorativeFrame />
           <div className="relative z-10 flex flex-col min-h-full">{children}</div>
         </ThemeProvider>
-        <PrayerChat />
+        {SHOW_CHATBOT && <PrayerChat />}
       </body>
     </html>
   );

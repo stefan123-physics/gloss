@@ -23,3 +23,9 @@ export const SITE_URL =
 /** Gloss, the companion Android app, on Google Play. */
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.raimonvibe.beautiful_words";
+
+/**
+ * Whether the prayer-chat chatbot (components/PrayerChat.tsx) is shown. Set to
+ * true to bring it back; while it is off, its script is not loaded at all.
+ */
+export const SHOW_CHATBOT = false;
