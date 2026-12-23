@@ -27,7 +27,7 @@ export function SpeechFAB() {
   if (!supported) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">
+    <div className="fixed bottom-24 right-5 z-50 flex flex-col items-end gap-3 sm:right-8">
       {speechModeOn && (
         <div className="card-surface animate-fade-in-up flex flex-col gap-2 rounded-2xl p-4 text-sm">
           <p className="flex items-center gap-2 font-medium text-accent-gold">
