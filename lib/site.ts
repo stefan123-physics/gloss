@@ -26,6 +26,6 @@ export const PLAY_STORE_URL =
 
 /**
  * Whether the prayer-chat chatbot (components/PrayerChat.tsx) is shown. Set to
- * false to hide it; while it is off, its script is not loaded at all.
+ * true to bring it back; while it is off, its script is not loaded at all.
  */
-export const SHOW_CHATBOT = true;
+export const SHOW_CHATBOT = false;
