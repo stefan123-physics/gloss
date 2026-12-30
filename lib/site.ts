@@ -29,3 +29,6 @@ export const PLAY_STORE_URL =
  * true to bring it back; while it is off, its script is not loaded at all.
  */
 export const SHOW_CHATBOT = false;
+
+/** The maker's own site, linked from the footer. */
+export const WEBSITE_URL = "https://stefan.gift";

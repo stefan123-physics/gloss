@@ -1,3 +1,6 @@
+import { Globe } from "lucide-react";
+import { WEBSITE_URL } from "@/lib/site";
+
 /** Brand marks are inlined because lucide-react no longer ships them. */
 const SOCIAL_LINKS = [
   {
@@ -20,6 +23,18 @@ const SOCIAL_LINKS = [
 export function SocialLinks() {
   return (
     <ul className="mt-4 flex items-center justify-center gap-2">
+      <li>
+        <a
+          href={WEBSITE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Website: stefan.gift (opens in a new tab)"
+          title="Website: stefan.gift"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-foreground-muted transition hover:text-accent-gold"
+        >
+          <Globe aria-hidden="true" className="h-5 w-5" />
+        </a>
+      </li>
       {SOCIAL_LINKS.map(({ label, href, path }) => (
         <li key={label}>
           <a

@@ -1,6 +1,7 @@
 import { Feather } from "lucide-react";
 import { Divider } from "@/components/Divider";
 import { SocialLinks } from "@/components/SocialLinks";
+import { WEBSITE_URL } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -15,7 +16,16 @@ export function Footer() {
           is the only place a reader — or a scraper's owner — will ever see it;
           CONTENT-LICENSE is not served to browsers. */}
       <p className="mt-3 text-xs">
-        &copy; {new Date().getFullYear()} Beautiful Words &middot; all rights reserved
+        &copy; {new Date().getFullYear()} Beautiful Words by{" "}
+        <a
+          href={WEBSITE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold underline underline-offset-2 transition hover:text-accent-gold"
+        >
+          Stefan
+        </a>{" "}
+        &middot; all rights reserved
       </p>
     </footer>
   );
