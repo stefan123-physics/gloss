@@ -32,3 +32,6 @@ export const SHOW_CHATBOT = false;
 
 /** The maker's own site, linked from the footer. */
 export const WEBSITE_URL = "https://stefan.gift";
+
+/** The privacy policy of this website (the Android app has its own). */
+export const PRIVACY_URL = `${WEBSITE_URL}/sites/gloss/privacy/`;
