@@ -1,7 +1,7 @@
 import { Feather } from "lucide-react";
 import { Divider } from "@/components/Divider";
 import { SocialLinks } from "@/components/SocialLinks";
-import { WEBSITE_URL } from "@/lib/site";
+import { PRIVACY_URL, WEBSITE_URL } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -25,7 +25,15 @@ export function Footer() {
         >
           Stefan
         </a>{" "}
-        &middot; all rights reserved
+        &middot; all rights reserved &middot;{" "}
+        <a
+          href={PRIVACY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 transition hover:text-accent-gold"
+        >
+          Privacy policy
+        </a>
       </p>
     </footer>
   );
